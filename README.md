@@ -78,3 +78,15 @@ python GP-MD-PIP-3D.py \
 The production controller is [`GP-alanine-2D.py`](GP-alanine-2D.py). It uses fixed-CV CP2K dynamics for mean-force observations, connected path integration, and a periodic 50-by-50 grid. The benchmark starts with 50 nodes on the periodic seam, uses five queries per active-learning step, and runs up to 50 steps with one replica per sampled node (10 ps equilibration and 40 ps production).
 
 This controller is the original CRC-specific production source. It requires adapting the storage paths and scheduler/module settings to the local HPC environment, as well as providing the staged inputs: `alanine_config.json`, the validated CP2K model/topology and campaign configuration in `ALANINE_CP2K_PATHINT_FINAL`, the FFT/static-transfer validation reports in `GAPS_CP2K_AUTOMATED_RUN`, and `simulations_essentials`. These input assets are not yet included in this repository; the script alone is not a complete standalone reproduction package. Inspect and configure the environment-specific settings before execution.
+
+### 5) Chignolin (two backbone N–O distance CVs)
+
+[`GP-chignolin-2D.py`](GP-chignolin-2D.py) launches one of the four production
+campaigns used for the 200-step active-learning comparison. For example,
+`python GP-chignolin-2D.py 1` selects replica 1.
+
+The `chignolin/` directory contains the production controllers, domain
+configurations, and analysis scripts. Before running a campaign, configure
+the HPC paths and scheduler settings and stage the simulation inputs
+referenced by the controller and worker. The source bundle does not include
+trajectories, checkpoints, or the external simulation inputs.

@@ -1,0 +1,17 @@
+{
+  "anchor_id": 1100,
+  "anchor_nm": [
+    0.7663265306122449,
+    0.25
+  ],
+  "n": 50,
+  "notes": "Expanded PCA domain; conformational coverage to be assessed",
+  "pc1_limits_nm": [
+    0.25,
+    1.4
+  ],
+  "pc2_limits_nm": [
+    0.25,
+    1.4
+  ]
+}
